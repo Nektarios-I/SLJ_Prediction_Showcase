@@ -7,8 +7,8 @@ The full development repository (source code, experiments, and internal tooling)
 
 ## Table of Contents
 
-- [1. What This Showcase Covers](#1-what-this-showcase-covers)
-- [2. System Story in One Video](#2-system-story-in-one-video)
+- [1. System Story in One Video](#1-system-story-in-one-video)
+- [2. What This Showcase Covers](#2-what-this-showcase-covers)
 - [3. End-to-End Workflow](#3-end-to-end-workflow)
 - [4. Pipeline GUI Walkthrough](#4-pipeline-gui-walkthrough)
 - [5. Feature Extraction GUI](#5-feature-extraction-gui)
@@ -17,7 +17,19 @@ The full development repository (source code, experiments, and internal tooling)
 - [8. Showcase Repository Structure](#8-showcase-repository-structure)
 - [9. Private Repository Note](#9-private-repository-note)
 
-## 1. What This Showcase Covers
+## 1. System Story in One Video
+
+The primary visual artifact in this showcase is the composed SLJ realtime pipeline demo below.
+
+[video removed]
+
+What it represents:
+
+- Live sensor signal streaming with jump detection and freeze-on-event behavior.
+- Synchronized athlete video alongside the composed 1920×1080 dashboard.
+- Progressive feature panels and pipeline stages through U-Net timing, feature extraction, and distance prediction.
+
+## 2. What This Showcase Covers
 
 The SLJ system is designed as a complete biomechanics pipeline with four connected layers:
 
@@ -27,20 +39,6 @@ The SLJ system is designed as a complete biomechanics pipeline with four connect
 4. Modeling layer (U-Net timing intelligence plus regression for jump length estimation).
 
 This showcase focuses on the user-facing interfaces, process observability, and training evidence.
-
-## 2. System Story in One Video
-
-The primary visual artifact in this showcase is the SLJ process video below.
-
-[video removed]
-
-Fallback direct file: [SLJ_Video_Unfinished_Cut_Showcase - Trim.mp4](https://github.com/Nektarios-I/SLJ_Prediction_Showcase/raw/main/SLJ_Video_Unfinished_Cut_Showcase%20-%20Trim.mp4)
-
-What it represents:
-
-- Real-time style signal progression and stage transitions.
-- How key movement phases are isolated from continuous data streams.
-- The core idea of moving from raw signals to interpretable metrics.
 
 ## 3. End-to-End Workflow
 
