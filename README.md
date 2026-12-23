@@ -21,12 +21,14 @@ The full development repository (source code, experiments, and internal tooling)
 
 The primary visual artifact in this showcase is the composed SLJ realtime pipeline demo below.
 
-[video removed]
+[![Preview of the SLJ pipeline demo](SLJ_Video_Unfinished_Preview.jpg)](https://github.com/Nektarios-I/SLJ_Prediction_Showcase/raw/main/SLJ_Video_Unfinished_Cut_Showcase%20-%20Trim.mp4)
+
+The athlete footage is pixelated, and athlete names are covered in the screenshots, to protect the people who took part.
 
 What it represents:
 
 - Live sensor signal streaming with jump detection and freeze-on-event behavior.
-- Synchronized athlete video alongside the composed 1920×1080 dashboard.
+- Synchronized (pixelated) athlete video alongside the composed 1920×1080 dashboard.
 - Progressive feature panels and pipeline stages through U-Net timing, feature extraction, and distance prediction.
 
 ## 2. What This Showcase Covers
@@ -134,9 +136,9 @@ This view includes session and athlete selection, sensor/upsampling/filter setti
 
 A full walkthrough of the feature pipeline is provided below.
 
-[video removed]
+[![Preview of the feature extraction walkthrough](feature_gui/Feature_GUI_Video_Preview.jpg)](https://github.com/Nektarios-I/SLJ_Prediction_Showcase/raw/main/feature_gui/SLJ%20Feature%20Extraction_Features_GUI.mp4)
 
-Fallback direct file: [SLJ Feature Extraction_Features_GUI.mp4](https://github.com/Nektarios-I/SLJ_Prediction_Showcase/raw/main/feature_gui/SLJ%20Feature%20Extraction_Features_GUI.mp4)
+Direct file: [SLJ Feature Extraction_Features_GUI.mp4](https://github.com/Nektarios-I/SLJ_Prediction_Showcase/raw/main/feature_gui/SLJ%20Feature%20Extraction_Features_GUI.mp4)
 
 ## 6. Model Training and Analysis
 
