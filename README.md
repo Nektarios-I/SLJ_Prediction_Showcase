@@ -1,228 +1,54 @@
-# SLJ Prediction Showcase
+<div align="center">
 
-A visual and technical showcase of the Standing Long Jump (SLJ) prediction platform: from raw sensor/video data to phase-aware features and model-driven distance estimation.
+# Standing Long Jump Prediction
 
-This repository is intentionally a showcase-only publication.
-The full development repository (source code, experiments, and internal tooling) is private for the time being.
+**Estimates how far an athlete jumped from one body-worn motion sensor.**
 
-## Table of Contents
+<img alt="Python: 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">
+<img alt="U-Net: event timing" src="https://img.shields.io/badge/U--Net-event%20timing-8250df?style=flat-square">
+<img alt="scikit-learn: regression" src="https://img.shields.io/badge/scikit--learn-regression-F7931E?style=flat-square&logo=scikitlearn&logoColor=white">
+<img alt="source: private" src="https://img.shields.io/badge/source-private-59636e?style=flat-square">
 
-- [1. System Story in One Video](#1-system-story-in-one-video)
-- [2. What This Showcase Covers](#2-what-this-showcase-covers)
-- [3. End-to-End Workflow](#3-end-to-end-workflow)
-- [4. Pipeline GUI Walkthrough](#4-pipeline-gui-walkthrough)
-- [5. Feature Extraction GUI](#5-feature-extraction-gui)
-- [6. Model Training and Analysis](#6-model-training-and-analysis)
-- [7. Key Engineering Points](#7-key-engineering-points)
-- [8. Showcase Repository Structure](#8-showcase-repository-structure)
-- [9. Private Repository Note](#9-private-repository-note)
+[How it works](#how-it-works) · [Data](#data-and-evaluation) · [Tools](#tools) · [Full-quality demo](https://github.com/Nektarios-I/SLJ_Prediction_Showcase/blob/main/images/demo.mp4)
 
-## 1. System Story in One Video
+</div>
 
-The primary visual artifact in this showcase is the composed SLJ realtime pipeline demo below.
+[![The dashboard detects a jump, marks its phases, computes features and predicts the length](images/demo.gif)](https://github.com/Nektarios-I/SLJ_Prediction_Showcase/blob/main/images/demo.mp4)
 
-[![Preview of the SLJ pipeline demo](SLJ_Video_Unfinished_Preview.jpg)](https://github.com/Nektarios-I/SLJ_Prediction_Showcase/raw/main/SLJ_Video_Unfinished_Cut_Showcase%20-%20Trim.mp4)
+<sub>A real jump, processed step by step: predicted 2.10 m, measured 2.19 m. One example, not a measure of accuracy. The athlete is blurred for privacy.</sub>
 
-The athlete footage is pixelated, and athlete names are covered in the screenshots, to protect the people who took part.
+## How it works
 
-What it represents:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/architecture-dark.svg">
+  <img alt="A sensor signal is cleaned, a U-Net finds takeoff and landing, 161 features are computed and a regressor predicts the length. Annotated video is used for training." src="images/architecture-light.svg" width="100%">
+</picture>
 
-- Live sensor signal streaming with jump detection and freeze-on-event behavior.
-- Synchronized (pixelated) athlete video alongside the composed 1920×1080 dashboard.
-- Progressive feature panels and pipeline stages through U-Net timing, feature extraction, and distance prediction.
+1. **Clean the signal.** Resample from 60 to 360 Hz, remove drift, and rotate the axes to the direction of the jump.
+2. **Find the moments that matter.** A U-Net marks takeoff and landing. The start, unloading and braking events come from the signal itself.
+3. **Describe the jump.** 161 features cover velocity, power, impulse, depth, angles and flight.
+4. **Predict the length.** A regression model turns the features into metres.
 
-## 2. What This Showcase Covers
+The U-Net is trained first because the regressor learns from the U-Net's own timings, so training matches real use.
 
-The SLJ system is designed as a complete biomechanics pipeline with four connected layers:
+## Data and evaluation
 
-1. Data operations layer (session/athlete/jump organization and processing states).
-2. Annotation and ground-truth layer (video-based takeoff/landing labels and event timelines).
-3. Feature engineering layer (domain-aware and statistical feature extraction).
-4. Modeling layer (U-Net timing intelligence plus regression for jump length estimation).
+| Athletes | Jumps | Jump lengths | Features per jump |
+|:---:|:---:|:---:|:---:|
+| 51 | 164 | 1.17 to 2.60 m | 161 |
 
-This showcase focuses on the user-facing interfaces, process observability, and training evidence.
+The models are tested only on athletes they have never seen, two at a time over 26 folds. I will publish an overall error here once the final evaluation is saved.
 
-## 3. End-to-End Workflow
+## Tools
 
-```mermaid
-flowchart TD
-    A[Session and athlete setup] --> B[Import sensor and raw videos]
-    B --> C[Video timestamp fixing and keyframe re-encoding]
-    C --> D[Frame-level takeoff/landing annotation]
-    D --> E[Ground-truth extraction and event timelines]
-  E --> F[Train U-Net timing model]
-  F --> G[Apply U-Net to get tTO and tLand events]
-  G --> H[Feature extraction and validation using U-Net events]
-  H --> I[Train SLJ length regressor]
-  I --> J[Inference stack]
-  J --> K[Predicted SLJ distance and diagnostics]
-```
+| Event timing: model against manual labels | Ground truth: phases of one jump |
+|---|---|
+| ![Predicted probability and signals for one recording](images/unet-evaluation.png) | ![Acceleration, velocity and jerk for one jump](images/ground-truth.png) |
 
-```mermaid
-flowchart LR
-    subgraph Interfaces
-        P1[Pipeline GUI]
-        P2[Feature Extraction GUI]
-    end
-    subgraph ML
-    M1[U-Net: tTO and tLand timing]
-    M2[Regressor: distance prediction]
-    end
-    P1 --> P2
-  P2 --> M1
-  M1 --> F1[Event-aligned feature table]
-  F1 --> M2
-```
+Two desktop apps cover the whole workflow, from importing recordings and marking video frames to exporting the feature table. A parity test compares the app's features with the research notebook's.
 
-This sequence is intentional: U-Net is trained first, then used to produce takeoff/landing timing events, and those events are required to build the final feature table for SLJ length model training.
+## About
 
-## 4. Pipeline GUI Walkthrough
+Built by [Nektarios Ioannou](https://github.com/Nektarios-I). Athlete recordings and measurements are not published. Source code is private; I am happy to walk through it in an interview.
 
-### 4.1 Main dashboard and process entry points
-
-The dashboard is designed as an operational control panel with explicit navigation, a quick-start area, and an activity log.
-
-![Pipeline dashboard](pipeline_gui/Dashboard_P.png)
-
-### 4.2 Session management and reproducible organization
-
-Session selection exposes date/location metadata, athlete counts, and current processing completion state.
-
-![Session selection](pipeline_gui/NewSession_P.JPG)
-
-The session home view then maps each core data directory and athlete jump status in one place.
-
-![Session home](pipeline_gui/SesseionHome_P.JPG)
-
-### 4.3 Data import flow
-
-The import screen gives naming guidance, folder-level ingestion, and detection status to reduce data quality drift early.
-
-![Import data - instructions and detection](pipeline_gui/ImportDataA_P.JPG)
-
-Quick actions support folder opening, athlete registration from files, naming standardization, and refresh.
-
-![Import quick actions](pipeline_gui/ImportDataB_P.JPG)
-
-### 4.4 Video timestamp fixing for reliable annotation
-
-This stage shows a queue of videos with pending/fixed status and enables batch keyframe re-encoding for frame-accurate navigation.
-
-![Fix videos stage](pipeline_gui/FixVideoMenu_P.JPG)
-
-### 4.5 Annotation workflow
-
-The annotation screen integrates instructions, keyboard controls, queue status, and the external frame viewer used to mark takeoff/landing.
-
-![Video annotation workflow](pipeline_gui/AnnotateVideo_P.JPG)
-
-### 4.6 Ground-truth generation and visualization
-
-Ground-truth tooling allows per-athlete execution, PCA-rotated analysis mode, and direct visualization of acceleration, velocity, and jerk-derived event context.
-
-![Ground truth stage](pipeline_gui/GroundTruth_P.JPG)
-
-## 5. Feature Extraction GUI
-
-The feature GUI is the bridge between curated jump events and model-ready tabular datasets.
-
-### 5.1 Dashboard and parameterization
-
-This view includes session and athlete selection, sensor/upsampling/filter settings, quiet-window controls, validation toggles, progress logging, and export controls.
-
-![Feature extraction dashboard](feature_gui/Dashboard_F.JPG)
-
-### 5.2 Guided usage video
-
-A full walkthrough of the feature pipeline is provided below.
-
-[![Preview of the feature extraction walkthrough](feature_gui/Feature_GUI_Video_Preview.jpg)](https://github.com/Nektarios-I/SLJ_Prediction_Showcase/raw/main/feature_gui/SLJ%20Feature%20Extraction_Features_GUI.mp4)
-
-Direct file: [SLJ Feature Extraction_Features_GUI.mp4](https://github.com/Nektarios-I/SLJ_Prediction_Showcase/raw/main/feature_gui/SLJ%20Feature%20Extraction_Features_GUI.mp4)
-
-## 6. Model Training and Analysis
-
-### 6.1 U-Net training and evaluation (timing intelligence)
-
-This training stream emphasizes phase/timing quality and segmentation fidelity.
-
-WandB charts (hyperparameter and convergence behavior):
-
-![U-Net WandB charts](TrainUNET/WandbGraphs_A.JPG)
-
-Kaggle evaluation notebook snapshot (predicted probability and event-aligned curves):
-
-![U-Net notebook evaluation](TrainUNET/ModelEvaluation.JPG)
-
-### 6.2 SLJ regressor training (distance prediction)
-
-The regressor pipeline includes staged feature filtering/selection and model-family benchmarking.
-Its training data is built after U-Net timing inference, using U-Net-derived tTO/tLanding boundaries for event-aligned feature generation.
-
-Feature Stage 1 diagnostics:
-
-![Regressor feature stage 1](TrainSLJPredictor/FeatureStage1.JPG)
-
-Feature stages 2/3/4 summary:
-
-![Regressor feature stages 2-4](TrainSLJPredictor/FeaturesStage2_3_4.JPG)
-
-WandB query panels for experiment analysis:
-
-![WandB query panels](TrainSLJPredictor/WandbQueryPanels.JPG)
-
-SGD regressor experiment panel view:
-
-![WandB SGD regressor panel](TrainSLJPredictor/Wandb_SGD_REgressor.JPG)
-
-## 7. Key Engineering Points
-
-- Stage-gated pipeline architecture: explicit operational phases reduce ambiguity in multi-athlete, multi-session processing.
-- Human-in-the-loop labeling: annotation tooling preserves frame-level traceability for takeoff/landing decisions.
-- Deterministic preprocessing path: fixed ingest and transformation stages improve experiment repeatability.
-- Hybrid modeling strategy:
-  - U-Net is trained first to provide temporal structure and event localization.
-  - U-Net event predictions are used to build event-aligned features.
-  - Regressor maps those engineered features to final distance prediction.
-- Experiment observability: Kaggle and WandB artifacts provide training transparency and comparative analysis at scale.
-
-## 8. Showcase Repository Structure
-
-```text
-Github_Showcase/
-  README.md
-  SLJ_Video_Unfinished_Cut_Showcase - Trim.mp4
-  SLJ_Video_Unfinished_Preview.jpg
-  pipeline_gui/
-    Dashboard_P.png
-    NewSession_P.JPG
-    SesseionHome_P.JPG
-    ImportDataA_P.JPG
-    ImportDataB_P.JPG
-    FixVideoMenu_P.JPG
-    AnnotateVideo_P.JPG
-    GroundTruth_P.JPG
-  feature_gui/
-    Dashboard_F.JPG
-    SLJ Feature Extraction_Features_GUI.mp4
-    Feature_GUI_Video_Preview.jpg
-  TrainUNET/
-    WandbGraphs_A.JPG
-    ModelEvaluation.JPG
-  TrainSLJPredictor/
-    FeatureStage1.JPG
-    FeaturesStage2_3_4.JPG
-    WandbQueryPanels.JPG
-    Wandb_SGD_REgressor.JPG
-```
-
-## 9. Private Repository Note
-
-This repository is a curated public showcase.
-The full implementation repository is private at this stage and contains:
-
-- Full source code and internal modules.
-- Active development branches and experimental scripts.
-- Additional datasets/configurations not intended for public release yet.
-
-When the private repository is opened (fully or partially), this showcase README will be updated with direct code links and reproducibility instructions.
+© 2026 Nektarios Ioannou. All rights reserved.

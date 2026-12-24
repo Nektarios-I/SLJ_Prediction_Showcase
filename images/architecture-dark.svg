@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" width="960" height="372" role="img" aria-label="A body-worn sensor signal is cleaned and rotated, a U-Net finds takeoff and landing, 161 features are computed per jump and a regressor estimates the distance. Annotated video is used only for training." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title>A body-worn sensor signal is cleaned and rotated, a U-Net finds takeoff and landing, 161 features are computed per jump and a regressor estimates the distance. Annotated video is used only for training.</title><defs>
+<marker id="mNone" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#7d8590"/></marker>
+<marker id="mdata" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#4493f8"/></marker>
+<marker id="mai" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#ab7df8"/></marker>
+<marker id="mok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#3fb950"/></marker>
+<marker id="mhuman" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#d29922"/></marker>
+<marker id="mplain" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#9198a1"/></marker>
+<marker id="mext" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#9198a1"/></marker>
+</defs>
+<rect x="8" y="8" width="944" height="178" rx="12" fill="#0d1117" stroke="#3d444d" stroke-dasharray="4 4"/><text x="22" y="30" font-size="12.5" font-weight="600" fill="#9198a1">Every jump: sensor only</text>
+<rect x="8" y="214" width="944" height="150" rx="12" fill="#0d1117" stroke="#3d444d" stroke-dasharray="4 4"/><text x="22" y="236" font-size="12.5" font-weight="600" fill="#9198a1">Training: video gives the ground truth</text>
+<path d="M158 100L196 100" fill="none" stroke="#7d8590" stroke-width="1.7" marker-end="url(#mNone)"/>
+<path d="M354 100L392 100" fill="none" stroke="#7d8590" stroke-width="1.7" marker-end="url(#mNone)"/>
+<path d="M538 100L576 100" fill="none" stroke="#7d8590" stroke-width="1.7" marker-end="url(#mNone)"/>
+<path d="M736 100L774 100" fill="none" stroke="#7d8590" stroke-width="1.7" marker-end="url(#mNone)"/>
+<path d="M158 302L196 302" fill="none" stroke="#7d8590" stroke-width="1.7" marker-end="url(#mNone)"/>
+<path d="M354 302L392 302" fill="none" stroke="#7d8590" stroke-width="1.7" marker-end="url(#mNone)"/>
+<path d="M465 264L465 138" fill="none" stroke="#d29922" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#mhuman)"/>
+<path d="M854 264L854 138" fill="none" stroke="#d29922" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#mhuman)"/>
+<rect x="28" y="62" width="130" height="76" rx="9" fill="#161b22" stroke="#3d444d" stroke-width="1.5"/>
+<text x="93" y="86.5" font-size="15.5" font-weight="600" text-anchor="middle" fill="#f0f6fc">IMU sensor</text>
+<text x="93" y="105.5" font-size="12.5" text-anchor="middle" fill="#9198a1">acceleration, gyro</text>
+<text x="93" y="124.5" font-size="12.5" text-anchor="middle" fill="#9198a1">60 Hz</text>
+<rect x="196" y="62" width="158" height="76" rx="9" fill="#161b22" stroke="#4493f8" stroke-width="1.5"/>
+<text x="275" y="86.5" font-size="15.5" font-weight="600" text-anchor="middle" fill="#f0f6fc">Signal cleanup</text>
+<text x="275" y="105.5" font-size="12.5" text-anchor="middle" fill="#9198a1">resample to 360 Hz</text>
+<text x="275" y="124.5" font-size="12.5" text-anchor="middle" fill="#9198a1">rotate to jump axis</text>
+<rect x="392" y="62" width="146" height="76" rx="9" fill="#161b22" stroke="#ab7df8" stroke-width="1.5"/>
+<text x="465" y="86.5" font-size="15.5" font-weight="600" text-anchor="middle" fill="#f0f6fc">U-Net</text>
+<text x="465" y="105.5" font-size="12.5" text-anchor="middle" fill="#9198a1">finds takeoff</text>
+<text x="465" y="124.5" font-size="12.5" text-anchor="middle" fill="#9198a1">and landing</text>
+<rect x="576" y="62" width="160" height="76" rx="9" fill="#161b22" stroke="#4493f8" stroke-width="1.5"/>
+<text x="656" y="86.5" font-size="15.5" font-weight="600" text-anchor="middle" fill="#f0f6fc">161 features</text>
+<text x="656" y="105.5" font-size="12.5" text-anchor="middle" fill="#9198a1">phases, velocity,</text>
+<text x="656" y="124.5" font-size="12.5" text-anchor="middle" fill="#9198a1">power, impulse</text>
+<rect x="774" y="62" width="160" height="76" rx="9" fill="#161b22" stroke="#ab7df8" stroke-width="1.5"/>
+<text x="854" y="86.5" font-size="15.5" font-weight="600" text-anchor="middle" fill="#f0f6fc">Regressor</text>
+<text x="854" y="105.5" font-size="12.5" text-anchor="middle" fill="#9198a1">predicted jump</text>
+<text x="854" y="124.5" font-size="12.5" text-anchor="middle" fill="#9198a1">length in metres</text>
+<rect x="28" y="264" width="130" height="76" rx="9" fill="#161b22" stroke="#3d444d" stroke-width="1.5"/>
+<text x="93" y="288.5" font-size="15.5" font-weight="600" text-anchor="middle" fill="#f0f6fc">Jump video</text>
+<text x="93" y="307.5" font-size="12.5" text-anchor="middle" fill="#9198a1">frame-accurate</text>
+<text x="93" y="326.5" font-size="12.5" text-anchor="middle" fill="#9198a1">re-encoding</text>
+<rect x="196" y="264" width="158" height="76" rx="9" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+<text x="275" y="288.5" font-size="15.5" font-weight="600" text-anchor="middle" fill="#f0f6fc">Annotation</text>
+<text x="275" y="307.5" font-size="12.5" text-anchor="middle" fill="#9198a1">takeoff and landing</text>
+<text x="275" y="326.5" font-size="12.5" text-anchor="middle" fill="#9198a1">marked by hand</text>
+<rect x="392" y="264" width="146" height="76" rx="9" fill="#161b22" stroke="#4493f8" stroke-width="1.5"/>
+<text x="465" y="288.5" font-size="15.5" font-weight="600" text-anchor="middle" fill="#f0f6fc">Ground truth</text>
+<text x="465" y="307.5" font-size="12.5" text-anchor="middle" fill="#9198a1">event times</text>
+<text x="465" y="326.5" font-size="12.5" text-anchor="middle" fill="#9198a1">per jump</text>
+<rect x="774" y="264" width="160" height="76" rx="9" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+<text x="854" y="288.5" font-size="15.5" font-weight="600" text-anchor="middle" fill="#f0f6fc">Measured length</text>
+<text x="854" y="307.5" font-size="12.5" text-anchor="middle" fill="#9198a1">tested on athletes</text>
+<text x="854" y="326.5" font-size="12.5" text-anchor="middle" fill="#9198a1">not in training</text>
+<text x="492" y="205" font-size="12.5" font-weight="600" text-anchor="middle" fill="#d29922">trains</text>
+<text x="881" y="205" font-size="12.5" font-weight="600" text-anchor="middle" fill="#d29922">trains</text>
+</svg>
