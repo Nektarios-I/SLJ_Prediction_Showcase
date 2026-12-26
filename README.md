@@ -85,7 +85,7 @@ A jump lasts only a moment, so the exact timing of each phase matters more than 
 | Braking to push-off | Vertical velocity crossing zero just before takeoff |
 | Takeoff and landing | The U-Net |
 
-Two details make the signal usable. Each jump is rotated to its own direction, so it does not matter which way the athlete was facing. Slow drift is filtered out before velocity is calculated, because small sensor errors add up quickly.
+Two details make the signal usable. Each jump is rotated to its own direction, so it does not matter which way the athlete was facing. Slow drift is removed from the calculated velocity, because small sensor errors add up quickly.
 
 ## About
 
